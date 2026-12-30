@@ -32,8 +32,7 @@ const projects = [
   {
     title: "Donation Management System",
     tag: "Web App",
-    stack: "PHP • MySQL • JavaScript • Bootstrap", // update to match your repo
-    github: "https://github.com/Muralikrish17/donation-management-system",
+    stack: "PHP • MySQL • JavaScript • Bootstrap", 
     description:
       "Platform for managing donors, campaigns, donation records, and status tracking with structured database storage.",
   },
