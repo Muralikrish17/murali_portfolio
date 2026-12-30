@@ -1,48 +1,77 @@
-import Link from "next/link";
+type Project = {
+  title: string;
+  tag: string;
+  stack: string;
+  summary: string;
+  highlights: string[];
+};
 
-const projects = [
+const projects: Project[] = [
+  {
+    title: "Donation Management System",
+    tag: "Web App",
+    stack: "PHP • MySQL • JavaScript • Bootstrap",
+    summary:
+      "Tracks donors, campaigns, and contribution records with structured database storage.",
+    highlights: [
+      "Maintains donor profiles and campaign-level totals",
+      "Supports record lookups and status tracking",
+    ],
+  },
   {
     title: "Student Performance Management System",
     tag: "Diploma Capstone",
     stack: "PHP • MySQL • JavaScript • Bootstrap",
-    description:
-      "Role-based academic portal with attendance and achievement tracking, CSV bulk upload, analytics dashboards, and edge-case validation.",
+    summary:
+      "Role-based academic portal with attendance, achievements, CSV bulk upload, and analytics.",
+    highlights: [
+      "Bulk CSV ingestion with validation checks",
+      "Dashboards for faculty and student views",
+    ],
   },
   {
     title: "Automated REST API Test Suite",
     tag: "QA / Backend",
     stack: "Python • PyTest • FastAPI • HTTPX",
-    description:
-      "9-case PyTest suite covering auth, CRUD, and 401/404/422 validation with isolated TestClient fixtures and state resets.",
+    summary:
+      "9-case test suite covering auth, CRUD, and 401/404/422 responses with isolated fixtures.",
+    highlights: [
+      "Resets state between test runs via TestClient fixtures",
+      "Verifies status codes and payload contracts",
+    ],
   },
   {
     title: "NLP Complaint & Feedback Triage Tool",
     tag: "Applied ML",
     stack: "Python • scikit-learn • Pandas • FastAPI • Joblib",
-    description:
-      "TF-IDF + Logistic Regression dual pipeline classifying category and priority via CLI and POST /triage with confidence scores.",
+    summary:
+      "Classifies category and priority via CLI and POST /triage with confidence scores.",
+    highlights: [
+      "TF-IDF + Logistic Regression dual pipeline",
+      "Saved artifacts loaded for inference",
+    ],
   },
   {
     title: "Print-Spec Validator Utility",
     tag: "CLI Tooling",
     stack: "Python • Pillow • Argparse",
-    description:
-      "Pre-flight validator checking DPI, aspect ratio, orientation, and RGB/CMYK across standard print and poster presets.",
+    summary:
+      "Pre-flight checker for DPI, aspect ratio, orientation, and RGB/CMYK presets.",
+    highlights: [
+      "Validates standard poster and print dimensions",
+      "Flags format mismatches before production",
+    ],
   },
-  {
-    title: "Donation Management System",
-    tag: "Web App",
-    stack: "PHP • MySQL • JavaScript • Bootstrap", 
-    description:
-      "Platform for managing donors, campaigns, donation records, and status tracking with structured database storage.",
-  },
-
   {
     title: "Deepfake Detection System",
     tag: "In Progress",
     stack: "Python • Machine Learning",
-    description:
-      "Preprocessing and evaluation pipeline designed to detect manipulated media for future web/mobile integration.",
+    summary:
+      "Preprocessing and evaluation pipeline for detecting manipulated media.",
+    highlights: [
+      "Prepares frame/sample inputs for model evaluation",
+      "Structured for future web or mobile integration",
+    ],
   },
 ];
 
@@ -74,7 +103,6 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100 font-sans">
       <div className="max-w-4xl mx-auto px-6 py-12 space-y-16">
-        {/* Hero */}
         <header className="space-y-4">
           <p className="text-sm font-medium text-sky-400 tracking-wide uppercase">
             Coimbatore, Tamil Nadu • Pre-Final Year B.E. CSE
@@ -97,20 +125,12 @@ export default function Home() {
             >
               Download Resume
             </a>
-            <Link
-              href="https://github.com/Muralikrish17"
-              target="_blank"
+            <a
+              href="#projects"
               className="px-4 py-2 rounded-lg border border-slate-700 hover:border-slate-500 text-sm transition"
             >
-              GitHub
-            </Link>
-            <Link
-              href="https://www.linkedin.com/in/murali-krishna-r-b471143a7"
-              target="_blank"
-              className="px-4 py-2 rounded-lg border border-slate-700 hover:border-slate-500 text-sm transition"
-            >
-              LinkedIn
-            </Link>
+              Projects
+            </a>
             <a
               href="mailto:murali200707@gmail.com"
               className="px-4 py-2 rounded-lg border border-slate-700 hover:border-slate-500 text-sm transition"
@@ -120,7 +140,6 @@ export default function Home() {
           </div>
         </header>
 
-        {/* Projects */}
         <section id="projects" className="space-y-6">
           <h2 className="text-2xl font-semibold border-b border-slate-800 pb-2">
             Projects
@@ -129,7 +148,7 @@ export default function Home() {
             {projects.map((p) => (
               <div
                 key={p.title}
-                className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-2"
+                className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="font-semibold text-white">{p.title}</h3>
@@ -139,14 +158,18 @@ export default function Home() {
                 </div>
                 <p className="text-xs text-sky-400 font-medium">{p.stack}</p>
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  {p.description}
+                  {p.summary}
                 </p>
+                <ul className="list-disc list-inside text-xs text-slate-300 space-y-1 pt-1">
+                  {p.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Experience */}
         <section id="experience" className="space-y-4">
           <h2 className="text-2xl font-semibold border-b border-slate-800 pb-2">
             Experience
@@ -166,7 +189,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Skills */}
         <section id="skills" className="space-y-4">
           <h2 className="text-2xl font-semibold border-b border-slate-800 pb-2">
             Technical Skills
@@ -186,7 +208,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Education */}
         <section id="education" className="space-y-4">
           <h2 className="text-2xl font-semibold border-b border-slate-800 pb-2">
             Education
@@ -229,7 +250,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Certifications & Volunteering */}
         <section className="space-y-4">
           <h2 className="text-2xl font-semibold border-b border-slate-800 pb-2">
             Certifications, Awards &amp; Volunteering
