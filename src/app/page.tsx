@@ -30,6 +30,15 @@ const projects = [
       "Pre-flight validator checking DPI, aspect ratio, orientation, and RGB/CMYK across standard print and poster presets.",
   },
   {
+    title: "Donation Management System",
+    tag: "Web App",
+    stack: "PHP • MySQL • JavaScript • Bootstrap", // update to match your repo
+    github: "https://github.com/Muralikrish17/donation-management-system",
+    description:
+      "Platform for managing donors, campaigns, donation records, and status tracking with structured database storage.",
+  },
+
+  {
     title: "Deepfake Detection System",
     tag: "In Progress",
     stack: "Python • Machine Learning",
